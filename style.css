@@ -101,7 +101,7 @@ header {
             rgba(15, 35, 52, 0.78),
             rgba(15, 35, 52, 0.25)
         ),
-        url("images/campaign-hero.gif");
+        url("campaign-hero.gif");
 
     background-size: cover;
     background-position: center;
