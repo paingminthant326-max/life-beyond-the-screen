@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - Flashcards</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #0b1120;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #60a5fa;
+        }
+
+        .back {
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        .form-box {
+            background: #172554;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #0f172a;
+            color: white;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #3b82f6;
+        }
+
+        .flashcard {
+            background: #172554;
+            padding: 22px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 1px solid #1e40af;
+        }
+
+        .flashcard h3 {
+            color: #93c5fd;
+        }
+
+        .answer {
+            display: none;
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+        }
+
+        .delete-button {
+            background: #dc2626;
+            margin-left: 8px;
+        }
+
+        .delete-button:hover {
+            background: #ef4444;
+        }
+
+        .empty {
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" href="{{ url_for('subject_page', subject_id=subject.id) }}">
+        ← Back to {{ subject.name }}
+    </a>
+
+    <h1>🗂️ Flashcards</h1>
+    <p>Create questions and answers to help you study.</p>
+
+    <div class="form-box">
+        <h2>Create a Flashcard</h2>
+
+        <form action="{{ url_for('add_flashcard', subject_id=subject.id) }}"
+              method="POST">
+
+            <label>Question</label>
+            <textarea name="question"
+                      placeholder="Enter your question..."
+                      required></textarea>
+
+            <label>Answer</label>
+            <textarea name="answer"
+                      placeholder="Enter your answer..."
+                      required></textarea>
+
+            <button type="submit">+ Add Flashcard</button>
+        </form>
+    </div>
+
+    <h2>Your Flashcards ({{ flashcards|length }})</h2>
+
+    {% if flashcards %}
+
+        {% for card in flashcards %}
+
+            <div class="flashcard">
+
+                <h3>Question {{ loop.index }}</h3>
+
+                <p>{{ card.question }}</p>
+
+                <div class="answer" id="answer-{{ card.id }}">
+                    <strong>Answer:</strong>
+                    <p>{{ card.answer }}</p>
+                </div>
+
+                <button type="button"
+                        onclick="toggleAnswer({{ card.id }})">
+                    Show Answer
+                </button>
+
+                <form action="{{ url_for('delete_flashcard', flashcard_id=card.id) }}"
+                      method="POST"
+                      style="display:inline;"
+                      onsubmit="return confirm('Delete this flashcard?');">
+
+                    <button type="submit" class="delete-button">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No flashcards yet!</h3>
+            <p>Create your first flashcard above.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<script>
+    function toggleAnswer(id) {
+        const answer = document.getElementById("answer-" + id);
+        const button = answer.previousElementSibling;
+
+        if (answer.style.display === "block") {
+            answer.style.display = "none";
+            button.textContent = "Show Answer";
+        } else {
+            answer.style.display = "block";
+            button.textContent = "Hide Answer";
+        }
+    }
+</script>
+
+</body>
+</html>

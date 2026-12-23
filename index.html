@@ -4,323 +4,327 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate</title>
 
-    <meta name="description" content="Life Beyond the Screen. Build healthier digital habits and enjoy life beyond your devices.">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    <title>Life Beyond the Screen</title>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+        }
 
-    <link rel="stylesheet" href="style.css">
+        header {
+            background: #111c33;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #60a5fa;
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        .welcome {
+            padding: 65px 8% 35px;
+        }
+
+        .welcome h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #94a3b8;
+            font-size: 17px;
+        }
+
+        .subjects {
+            padding: 20px 8% 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #334155;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #60a5fa;
+            background: #263750;
+        }
+
+        .card h3 {
+            color: #93c5fd;
+            font-size: 22px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+        }
+
+        /* Study Tools */
+        .tools-section {
+            padding: 10px 8% 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .tool-card {
+            display: block;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 25px 30px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: #60a5fa;
+            background: #263750;
+        }
+
+        .tool-card h3 {
+            color: #93c5fd;
+            font-size: 23px;
+            margin-top: 0;
+        }
+
+        .tool-card p {
+            color: #cbd5e1;
+        }
+
+        .tool-link {
+            color: #60a5fa;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        .add-subject-btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .add-subject-btn:hover {
+            background: #1d4ed8;
+        }
+
+        #subjectName {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            margin-right: 8px;
+            margin-top: 15px;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .delete-btn:hover {
+            background: #991b1b;
+        }
+
+        .subject-link {
+            display: block;
+            color: white;
+            text-decoration: none;
+        }
+
+        .subject-form button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .subject-form button:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .welcome h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
 <header>
-    <nav class="navbar">
+    <h1>StudyMate</h1>
 
-        <a href="#home" class="logo">
-            Life Beyond<span> the Screen</span>
-        </a>
-
-        <button class="menu-toggle" id="menu-toggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false">
-            ☰
-        </button>
-
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#problem">The Problem</a></li>
-            <li><a href="#impact">The Impact</a></li>
-            <li><a href="#habits">Healthy Habits</a></li>
-            <li><a href="#action">Take Action</a></li>
-            <li><a href="#resources">Resources</a></li>
-        </ul>
-
+    <nav>
+        <a href="/">Home</a>
+        <a href="#subjects">Subjects</a>
+        <a href="{{ url_for('schedule_page') }}">Study Schedule</a>
+        <a href="https://chatgpt.com/" target="_blank">StudyMate AI ✨</a>
     </nav>
 </header>
 
-<main>
+<section class="welcome">
 
-    <!-- HOME -->
-    <section class="hero" id="home">
+    <h2>Welcome to StudyMate! 👋</h2>
 
-        <div class="hero-content">
+    <p>Your personal learning space. Learn, practise and improve every day.</p>
 
-            <p class="eyebrow">DIGITAL WELL-BEING CAMPAIGN</p>
+    <button class="add-subject-btn" onclick="showSubjectForm()">
+        + Add Subject
+    </button>
 
-            <h1>Your Life Is Bigger Than Your Screen.</h1>
+    <div id="subjectForm" style="display: none; margin-top: 20px;">
 
-            <p>
-                Technology connects us to the world, but life is waiting
-                beyond the screen. Take a break, explore your surroundings,
-                and make time for what truly matters.
-            </p>
+        <form class="subject-form" action="/add_subject" method="POST">
 
-            <a href="#habits" class="btn">Discover Healthy Habits</a>
+            <input
+                type="text"
+                id="subjectName"
+                name="subject_name"
+                placeholder="Enter subject name"
+                required
+            >
 
-        </div>
+            <button type="submit">Add</button>
 
-    </section>
+        </form>
 
-    <!-- THE PROBLEM -->
-    <section class="section" id="problem">
+    </div>
 
-        <div class="section-heading">
-            <p class="eyebrow">UNDERSTANDING THE ISSUE</p>
-            <h2>The Problem</h2>
-            <p>Sometimes, we spend more time on our screens than we realise.</p>
-        </div>
+</section>
 
-        <div class="card-grid">
+<!-- STUDY TOOLS -->
 
-            <article class="info-card">
-                <div class="card-icon">📱</div>
-                <h3>Endless Scrolling</h3>
-                <p>Social media can make us lose track of time as we continue scrolling.</p>
-            </article>
+<section class="tools-section">
 
-            <article class="info-card">
-                <div class="card-icon">🎮</div>
-                <h3>Too Much Gaming</h3>
-                <p>Playing games for too long can reduce time for other activities.</p>
-            </article>
+    <!-- Study Timer -->
+    <a href="{{ url_for('timer_page') }}" class="tool-card">
 
-            <article class="info-card">
-                <div class="card-icon">🔔</div>
-                <h3>Constant Notifications</h3>
-                <p>Frequent notifications can interrupt our concentration and daily tasks.</p>
-            </article>
+        <h3>⏱️ Study Timer</h3>
 
-            <article class="info-card">
-                <div class="card-icon">⏰</div>
-                <h3>Lost Time</h3>
-                <p>Excessive screen use can leave less time for hobbies, rest and family.</p>
-            </article>
+        <p>
+            Set your own countdown time, up to 24 hours.
+            Study at your own pace!
+        </p>
 
-        </div>
-    </section>
+        <span class="tool-link">Open Timer →</span>
 
-    <!-- THE IMPACT -->
-    <section class="section section-light" id="impact">
+    </a>
 
-        <div class="section-heading">
-            <p class="eyebrow">WHY IT MATTERS</p>
-            <h2>The Impact</h2>
-            <p>Unbalanced screen habits can affect different parts of our lives.</p>
-        </div>
+    <!-- Study Schedule -->
+    <a href="{{ url_for('schedule_page') }}" class="tool-card">
 
-        <div class="card-grid">
+        <h3>📅 Study Schedule</h3>
 
-            <article class="info-card">
-                <div class="card-icon">🌙</div>
-                <h3>Sleep</h3>
-                <p>Using devices late at night can make it harder to maintain a healthy sleep routine.</p>
-            </article>
+        <p>
+            Organise your study tasks, set dates,
+            and track your learning progress.
+        </p>
 
-            <article class="info-card">
-                <div class="card-icon">🧠</div>
-                <h3>Concentration</h3>
-                <p>Digital distractions can make studying and completing tasks more difficult.</p>
-            </article>
+        <span class="tool-link">Open Schedule →</span>
 
-            <article class="info-card">
-                <div class="card-icon">🏃</div>
-                <h3>Physical Activity</h3>
-                <p>Too much sitting can reduce the time available for movement and exercise.</p>
-            </article>
+    </a>
 
-            <article class="info-card">
-                <div class="card-icon">👨‍👩‍👧</div>
-                <h3>Relationships</h3>
-                <p>Spending too much time on devices can reduce face-to-face interaction.</p>
-            </article>
+</section>
 
-        </div>
-    </section>
+<!-- SUBJECTS -->
 
-    <!-- HEALTHY HABITS -->
-    <section class="section" id="habits">
+<section class="subjects" id="subjects">
 
-        <div class="section-heading">
-            <p class="eyebrow">MAKE A POSITIVE CHANGE</p>
-            <h2>Healthy Digital Habits</h2>
-            <p>Small changes can help us build a healthier relationship with technology.</p>
-        </div>
+    {% for subject in subjects %}
 
-        <div class="habit-list">
+    <div class="card">
 
-            <div class="habit-item">
-                <span>01</span>
-                <div>
-                    <h3>Manage Screen Time</h3>
-                    <p>Set realistic limits for entertainment and social media.</p>
-                </div>
-            </div>
+        <a href="{{ url_for('subject_page', subject_id=subject.id) }}"
+           class="subject-link">
 
-            <div class="habit-item">
-                <span>02</span>
-                <div>
-                    <h3>Turn Off Unnecessary Notifications</h3>
-                    <p>Reduce distractions by switching off notifications you do not need.</p>
-                </div>
-            </div>
+            <h3>📘 {{ subject.name }}</h3>
 
-            <div class="habit-item">
-                <span>03</span>
-                <div>
-                    <h3>Take Regular Breaks</h3>
-                    <p>Give your eyes and mind a rest during long periods of screen use.</p>
-                </div>
-            </div>
+            <p>Open your {{ subject.name }} learning space.</p>
 
-            <div class="habit-item">
-                <span>04</span>
-                <div>
-                    <h3>Enjoy Offline Activities</h3>
-                    <p>Read, play sports, draw, explore or spend time with friends.</p>
-                </div>
-            </div>
+        </a>
 
-            <div class="habit-item">
-                <span>05</span>
-                <div>
-                    <h3>Build a Bedtime Routine</h3>
-                    <p>Make time to relax without screens before going to sleep.</p>
-                </div>
-            </div>
+        <form action="{{ url_for('delete_subject', subject_id=subject.id) }}"
+              method="POST"
+              onsubmit="return confirm('Are you sure you want to delete this subject?');">
 
-            <div class="habit-item">
-                <span>06</span>
-                <div>
-                    <h3>Stay Balanced</h3>
-                    <p>Use technology when it is useful, but remember to enjoy life offline.</p>
-                </div>
-            </div>
+            <button type="submit" class="delete-btn">
+                Delete Subject
+            </button>
 
-        </div>
-    </section>
+        </form>
 
-    <!-- TAKE ACTION -->
-    <section class="section section-light" id="action">
+    </div>
 
-        <div class="section-heading">
-            <p class="eyebrow">YOUR DIGITAL BALANCE CHALLENGE</p>
-            <h2>Take Action Today!</h2>
-            <p>Choose healthy habits and track your progress.</p>
-        </div>
+    {% endfor %}
 
-        <div class="checklist-container">
+</section>
 
-            <div class="checklist-item">
-                <label>
-                    <input type="checkbox">
-                    Set a reasonable screen-time limit.
-                </label>
-            </div>
-
-            <div class="checklist-item">
-                <label>
-                    <input type="checkbox">
-                    Turn off unnecessary notifications.
-                </label>
-            </div>
-
-            <div class="checklist-item">
-                <label>
-                    <input type="checkbox">
-                    Take breaks from screens.
-                </label>
-            </div>
-
-            <div class="checklist-item">
-                <label>
-                    <input type="checkbox">
-                    Spend time on an offline activity.
-                </label>
-            </div>
-
-            <div class="checklist-item">
-                <label>
-                    <input type="checkbox">
-                    Avoid unnecessary screen use before bedtime.
-                </label>
-            </div>
-
-            <div class="checklist-item">
-                <label>
-                    <input type="checkbox">
-                    Spend quality time with family or friends.
-                </label>
-            </div>
-
-            <div class="progress-area">
-                <p id="progress-text">0 / 6 completed</p>
-
-                <div class="progress-track">
-                    <div id="progress-fill"></div>
-                </div>
-
-                <p class="checklist-message">Every small step counts!</p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- RESOURCES -->
-    <section class="section" id="resources">
-
-        <div class="section-heading">
-            <p class="eyebrow">LEARN MORE</p>
-            <h2>Useful Resources</h2>
-            <p>Explore reliable information about health and digital well-being.</p>
-        </div>
-
-        <div class="resource-list">
-
-            <a href="https://www.who.int/" target="_blank" rel="noopener noreferrer">
-                <span>🌍</span>
-                <div>
-                    <h3>World Health Organization</h3>
-                    <p>Explore information about health and well-being.</p>
-                </div>
-                <span class="resource-arrow">↗</span>
-            </a>
-
-            <a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer">
-                <span>🏃</span>
-                <div>
-                    <h3>Physical Activity – WHO</h3>
-                    <p>Learn about the importance of physical activity.</p>
-                </div>
-                <span class="resource-arrow">↗</span>
-            </a>
-
-            <a href="https://cps.ca/" target="_blank" rel="noopener noreferrer">
-                <span>📖</span>
-                <div>
-                    <h3>Canadian Paediatric Society</h3>
-                    <p>Find guidance about children's health and digital media.</p>
-                </div>
-                <span class="resource-arrow">↗</span>
-            </a>
-
-        </div>
-    </section>
-
-</main>
-
-<!-- FOOTER -->
 <footer>
-    <h2>Life Beyond the Screen</h2>
-    <p>Build healthy habits. Stay connected. Enjoy real life.</p>
-    <p class="copyright">© 2026 Life Beyond the Screen.</p>
+    © 2026 StudyMate. Keep learning, keep growing.
 </footer>
 
-<!-- BACK TO TOP -->
-<button id="back-to-top" aria-label="Back to top">↑</button>
+<script>
 
-<script src="script.js"></script>
+function showSubjectForm() {
+    document.getElementById("subjectForm").style.display = "block";
+}
+
+</script>
 
 </body>
 </html>

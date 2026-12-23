@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ subject_name }} | StudyMate</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            background: #111c33;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #60a5fa;
+        }
+
+        .container {
+            padding: 40px 20px;
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 30px auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #1e293b;
+            color: white;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 14px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .search-box button:hover {
+            background: #1d4ed8;
+        }
+
+        .card {
+            display: block;
+            background: #1e293b;
+            padding: 25px;
+            margin: 15px auto;
+            max-width: 500px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            background: #334155;
+            transform: translateY(-4px);
+        }
+
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>StudyMate</h1>
+    <p>Your personal learning space</p>
+</header>
+
+<div class="container">
+
+    <h1>{{ subject_name }}</h1>
+    <p>Welcome to your {{ subject_name }} learning space!</p>
+
+    <!-- Search across all four sections -->
+    <form class="search-box"
+          action="{{ url_for('search_subject', subject_id=subject_id) }}"
+          method="GET">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search lessons, tests, flashcards or past papers..."
+            required
+        >
+
+        <button type="submit">Search</button>
+    </form>
+
+    <a href="/lessons/{{ subject_id }}" class="card">
+        <h3>📚 Lessons</h3>
+        <p>Add and organise your lessons.</p>
+    </a>
+
+    <a href="/tests/{{ subject_id }}" class="card">
+        <h3>📝 Tests</h3>
+        <p>Upload and organise your tests.</p>
+    </a>
+
+    <a href="/flashcards/{{ subject_id }}" class="card">
+        <h3>🗂️ Flashcards</h3>
+        <p>Create, review and organise your flashcards.</p>
+    </a>
+
+    <a href="{{ url_for('past_papers_page', subject_id=subject_id) }}" class="card">
+        <h3>📄 Past Papers</h3>
+        <p>Upload and organise your past papers and mark schemes.</p>
+    </a>
+
+    <p><a href="/">← Back to Home</a></p>
+
+</div>
+
+</body>
+</html>

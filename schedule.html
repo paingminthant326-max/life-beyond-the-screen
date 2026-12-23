@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - Study Schedule</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+        }
+
+        header {
+            background: #111c33;
+            padding: 22px 8%;
+        }
+
+        header h1 {
+            color: #60a5fa;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #93c5fd;
+        }
+
+        .form-card, .task-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: #cbd5e1;
+            margin: 15px 0 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #0b1120;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .add-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .complete-btn {
+            background: #15803d;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        .task-card h3 {
+            color: #93c5fd;
+        }
+
+        .task-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .completed {
+            opacity: 0.6;
+        }
+
+        .completed h3 {
+            text-decoration: line-through;
+        }
+
+        .task-date {
+            color: #60a5fa !important;
+        }
+
+        .back {
+            display: inline-block;
+            color: #93c5fd;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .empty {
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📅 StudyMate Study Schedule</h1>
+</header>
+
+<div class="container">
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+    <h2>My Study Schedule</h2>
+    <p style="color:#94a3b8;">
+        Organise your study tasks and keep track of your progress.
+    </p>
+
+    <div class="form-card">
+
+        <h2>Add a New Task</h2>
+
+        <form action="{{ url_for('add_schedule_task') }}" method="POST">
+
+            <label for="title">Task Title</label>
+            <input type="text" id="title" name="title"
+                   placeholder="e.g. Revise Biology Chapter 3" required>
+
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" required>
+                <option value="">Choose a subject</option>
+                {% for subject in subjects %}
+                <option value="{{ subject.name }}">{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="task_date">Study Date</label>
+            <input type="date" id="task_date" name="task_date" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description"
+                      placeholder="What do you need to study?"></textarea>
+
+            <button type="submit" class="add-btn">+ Add Task</button>
+
+        </form>
+
+    </div>
+
+    <h2>My Tasks</h2>
+
+    {% if tasks %}
+
+        {% for task in tasks %}
+
+        <div class="task-card {% if task.completed %}completed{% endif %}">
+
+            <h3>{{ task.title }}</h3>
+
+            <p><strong>Subject:</strong> {{ task.subject }}</p>
+
+            <p class="task-date">
+                📅 {{ task.task_date }}
+            </p>
+
+            {% if task.description %}
+            <p>{{ task.description }}</p>
+            {% endif %}
+
+            {% if task.completed %}
+                <p style="color:#4ade80;">✓ Completed</p>
+            {% else %}
+                <form action="{{ url_for('complete_schedule_task', task_id=task.id) }}"
+                      method="POST">
+                    <button class="complete-btn" type="submit">
+                        Mark as Completed
+                    </button>
+                </form>
+            {% endif %}
+
+            <form action="{{ url_for('delete_schedule_task', task_id=task.id) }}"
+                  method="POST"
+                  onsubmit="return confirm('Delete this task?');">
+                <button class="delete-btn" type="submit">
+                    Delete Task
+                </button>
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="task-card empty">
+            No tasks yet. Add your first study task above!
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

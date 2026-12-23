@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - Custom Timer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0b1120;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .timer-container {
+            width: 100%;
+            max-width: 520px;
+            background: #151f33;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #263650;
+        }
+
+        h1 {
+            color: #60a5fa;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #aab8cc;
+            margin-bottom: 30px;
+        }
+
+        .timer-display {
+            font-size: 55px;
+            font-weight: bold;
+            margin: 30px 0;
+            color: #60a5fa;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .inputs {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .inputs div {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            color: #aab8cc;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 5px;
+            border-radius: 10px;
+            border: 1px solid #354765;
+            background: #0b1120;
+            color: white;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 20px;
+            margin: 5px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .start {
+            background: #2563eb;
+            color: white;
+        }
+
+        .pause {
+            background: #334155;
+            color: white;
+        }
+
+        .reset {
+            background: #dc3545;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        #message {
+            color: #60a5fa;
+            margin-top: 20px;
+            min-height: 20px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #93c5fd;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="timer-container">
+
+    <h1>StudyMate Timer</h1>
+    <p class="description">Set your own countdown time</p>
+
+    <div class="timer-display" id="display">
+        00:00:00
+    </div>
+
+    <div class="inputs">
+        <div>
+            <label for="hours">Hours</label>
+            <input type="number" id="hours" min="0" max="24" value="0">
+        </div>
+
+        <div>
+            <label for="minutes">Minutes</label>
+            <input type="number" id="minutes" min="0" max="59" value="0">
+        </div>
+
+        <div>
+            <label for="seconds">Seconds</label>
+            <input type="number" id="seconds" min="0" max="59" value="0">
+        </div>
+    </div>
+
+    <button class="start" onclick="startTimer()">Start</button>
+    <button class="pause" onclick="pauseTimer()">Pause</button>
+    <button class="reset" onclick="resetTimer()">Reset</button>
+
+    <p id="message">Enter your time and press Start.</p>
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+</div>
+
+<script>
+    let remainingSeconds = 0;
+    let timerInterval = null;
+    let isRunning = false;
+    let audioContext = null;
+
+    // Prepare the alarm sound after the user presses Start.
+    function prepareAudio() {
+        if (!audioContext) {
+            const AudioContextClass =
+                window.AudioContext || window.webkitAudioContext;
+
+            if (!AudioContextClass) {
+                throw new Error("Audio is not supported by this browser.");
+            }
+
+            audioContext = new AudioContextClass();
+        }
+
+        if (audioContext.state === "suspended") {
+            return audioContext.resume();
+        }
+
+        return Promise.resolve();
+    }
+
+    // Play the alarm.
+    function playAlarm() {
+        if (!audioContext || audioContext.state !== "running") {
+            document.getElementById("message").textContent =
+                "Time is up! Please check your browser sound settings.";
+            return;
+        }
+
+        for (let i = 0; i < 4; i++) {
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            const startTime = audioContext.currentTime + i * 0.7;
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.type = "sine";
+            oscillator.frequency.setValueAtTime(880, startTime);
+
+            gain.gain.setValueAtTime(0.3, startTime);
+            gain.gain.setValueAtTime(0, startTime + 0.5);
+
+            oscillator.start(startTime);
+            oscillator.stop(startTime + 0.5);
+        }
+    }
+
+    function updateDisplay() {
+        const hours = Math.floor(remainingSeconds / 3600);
+        const minutes = Math.floor((remainingSeconds % 3600) / 60);
+        const seconds = remainingSeconds % 60;
+
+        document.getElementById("display").textContent =
+            String(hours).padStart(2, "0") + ":" +
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+    }
+
+    async function startTimer() {
+        if (isRunning) return;
+
+        try {
+            await prepareAudio();
+        } catch (error) {
+            document.getElementById("message").textContent =
+                "Browser audio is unavailable. Check your sound settings.";
+            return;
+        }
+
+        if (remainingSeconds === 0) {
+            const hours = Number(document.getElementById("hours").value);
+            const minutes = Number(document.getElementById("minutes").value);
+            const seconds = Number(document.getElementById("seconds").value);
+
+            if (
+                !Number.isInteger(hours) ||
+                !Number.isInteger(minutes) ||
+                !Number.isInteger(seconds) ||
+                hours < 0 || hours > 24 ||
+                minutes < 0 || minutes > 59 ||
+                seconds < 0 || seconds > 59 ||
+                (hours === 24 && (minutes > 0 || seconds > 0))
+            ) {
+                document.getElementById("message").textContent =
+                    "Please enter a valid time (maximum 24 hours).";
+                return;
+            }
+
+            remainingSeconds = hours * 3600 + minutes * 60 + seconds;
+        }
+
+        if (remainingSeconds <= 0) {
+            document.getElementById("message").textContent =
+                "Please enter a time greater than zero.";
+            return;
+        }
+
+        isRunning = true;
+
+        document.getElementById("message").textContent =
+            "Timer is running...";
+
+        timerInterval = setInterval(function () {
+            remainingSeconds--;
+            updateDisplay();
+
+            if (remainingSeconds <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                isRunning = false;
+                remainingSeconds = 0;
+
+                updateDisplay();
+
+                document.getElementById("message").textContent =
+                    "Time is up! Great work!";
+
+                playAlarm();
+
+                alert("Your StudyMate timer has finished!");
+            }
+        }, 1000);
+    }
+
+    function pauseTimer() {
+        if (timerInterval !== null) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            isRunning = false;
+
+            document.getElementById("message").textContent =
+                "Timer paused.";
+        }
+    }
+
+    function resetTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        isRunning = false;
+        remainingSeconds = 0;
+
+        updateDisplay();
+
+        document.getElementById("hours").value = 0;
+        document.getElementById("minutes").value = 0;
+        document.getElementById("seconds").value = 0;
+
+        document.getElementById("message").textContent =
+            "Enter your time and press Start.";
+    }
+
+    updateDisplay();
+</script>
+
+</body>
+</html>
